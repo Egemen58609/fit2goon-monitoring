@@ -30,15 +30,15 @@ jobs:
   test:
     name: Tests (pytest + doctests) op Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    # Python 3.9 bestaat niet meer voor de nieuwe Ubuntu-runners, daarom
+    # draaien de tests in het officiele python-image van Docker Hub.
+    container: python:${{ matrix.python }}-slim
     strategy:
       matrix:
         # 3.9 = de Python van Rocky Linux 9 op rocky1, 3.12 = nieuwste versie
         python: [ "3.9", "3.12" ]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
       - name: Install dependencies
         run: |
           pip install -r server/requirements.txt
