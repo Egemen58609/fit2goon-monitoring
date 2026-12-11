@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module config</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">config</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/config.py">/opt/monitoring/config.py</a></td></tr></table>
+    <p><span class="code">config&nbsp;-&nbsp;alle&nbsp;instellingen&nbsp;van&nbsp;de&nbsp;fit2goon&nbsp;monitoring&nbsp;server&nbsp;op&nbsp;één&nbsp;plek.<br>
+&nbsp;<br>
+Waarden&nbsp;komen&nbsp;uit&nbsp;omgevingsvariabelen.&nbsp;Op&nbsp;de&nbsp;server&nbsp;staan&nbsp;ze&nbsp;in<br>
+/etc/monitoring/monitoring.env&nbsp;(alleen&nbsp;leesbaar&nbsp;voor&nbsp;root,&nbsp;chmod&nbsp;600),&nbsp;zodat<br>
+wachtwoorden&nbsp;en&nbsp;sleutels&nbsp;niet&nbsp;meer&nbsp;in&nbsp;de&nbsp;broncode&nbsp;staan.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;config<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(config.DB_HOST)</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>BASE_DIR</strong> = '/opt/monitoring'<br>
+<strong>DB_HOST</strong> = 'localhost'<br>
+<strong>DB_NAME</strong> = 'monitoring'<br>
+<strong>DB_PASS</strong> = 'x'<br>
+<strong>DB_PORT</strong> = 3306<br>
+<strong>DB_USER</strong> = 'monitor'<br>
+<strong>LISTEN_PORT</strong> = 5000<br>
+<strong>LOCKOUT_MINUTES</strong> = 5<br>
+<strong>LOG_DIR</strong> = '/opt/monitoring/logs'<br>
+<strong>MAX_CLOCK_SKEW</strong> = 60<br>
+<strong>MAX_FAILED_LOGINS</strong> = 5<br>
+<strong>MIN_PASSWORD_LENGTH</strong> = 10<br>
+<strong>ONLINE_SECONDS</strong> = 120<br>
+<strong>SECRET_KEY</strong> = 'x'<br>
+<strong>SESSION_MINUTES</strong> = 30<br>
+<strong>TLS_CERT</strong> = '/etc/monitoring/server.crt'<br>
+<strong>TLS_KEY</strong> = '/etc/monitoring/server.key'</td></tr></table>
+</body></html>

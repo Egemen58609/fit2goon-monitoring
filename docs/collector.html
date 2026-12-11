@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module collector</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">collector</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/agent/collector.py">/opt/agent/collector.py</a></td></tr></table>
+    <p><span class="code">collector&nbsp;-&nbsp;verzamelt&nbsp;systeeminformatie&nbsp;op&nbsp;een&nbsp;Linux-machine&nbsp;met&nbsp;psutil.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;collector<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;=&nbsp;collector.<a href="#-collect">collect</a>("<a href="https://192.168.88.246:5000">https://192.168.88.246:5000</a>",&nbsp;["sshd",&nbsp;"crond"])</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="platform.html">platform</a><br>
+</td><td class="multicolumn"><a href="psutil.html">psutil</a><br>
+<a href="socket.html">socket</a><br>
+</td><td class="multicolumn"><a href="subprocess.html">subprocess</a><br>
+<a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-collect"><strong>collect</strong></a>(server, services)</dt><dd><span class="code">Verzamel&nbsp;één&nbsp;complete&nbsp;meting.<br>
+&nbsp;<br>
+:param&nbsp;server:&nbsp;URL&nbsp;van&nbsp;de&nbsp;server&nbsp;(om&nbsp;het&nbsp;juiste&nbsp;eigen&nbsp;IP&nbsp;te&nbsp;bepalen)<br>
+:param&nbsp;services:&nbsp;lijst&nbsp;met&nbsp;servicenamen&nbsp;om&nbsp;te&nbsp;controleren<br>
+:return:&nbsp;dict&nbsp;die&nbsp;als&nbsp;JSON&nbsp;naar&nbsp;de&nbsp;server&nbsp;gaat</span></dd></dl>
+ <dl><dt><a name="-local_ip"><strong>local_ip</strong></a>(server_url)</dt><dd><span class="code">IP-adres&nbsp;van&nbsp;de&nbsp;eigen&nbsp;interface&nbsp;waarmee&nbsp;de&nbsp;server&nbsp;bereikt&nbsp;wordt.<br>
+&nbsp;<br>
+:param&nbsp;server_url:&nbsp;bijv.&nbsp;<a href="https://192.168.88.246:5000">https://192.168.88.246:5000</a><br>
+:return:&nbsp;str&nbsp;of&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-os_version"><strong>os_version</strong></a>()</dt><dd><span class="code">Leesbare&nbsp;naam&nbsp;van&nbsp;het&nbsp;besturingssysteem&nbsp;uit&nbsp;/etc/os-release.<br>
+&nbsp;<br>
+:return:&nbsp;str,&nbsp;bijv.&nbsp;'Rocky&nbsp;Linux&nbsp;9.4&nbsp;(Blue&nbsp;Onyx)'</span></dd></dl>
+ <dl><dt><a name="-service_status"><strong>service_status</strong></a>(name)</dt><dd><span class="code">Status&nbsp;van&nbsp;een&nbsp;systemd-service.<br>
+&nbsp;<br>
+:param&nbsp;name:&nbsp;naam&nbsp;van&nbsp;de&nbsp;service<br>
+:return:&nbsp;dict&nbsp;{'name':&nbsp;..,&nbsp;'status':&nbsp;'active'&nbsp;/&nbsp;'inactive'&nbsp;/&nbsp;'unknown'&nbsp;..}</span></dd></dl>
+ <dl><dt><a name="-top_process"><strong>top_process</strong></a>()</dt><dd><span class="code">Het&nbsp;proces&nbsp;dat&nbsp;het&nbsp;meeste&nbsp;geheugen&nbsp;gebruikt.<br>
+&nbsp;<br>
+:return:&nbsp;str,&nbsp;bijv.&nbsp;'mariadbd&nbsp;(180&nbsp;MB)'</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DEFAULT_SERVICES</strong> = ['sshd', 'firewalld', 'chronyd', 'crond', 'mariadb', 'httpd']</td></tr></table>
+</body></html>

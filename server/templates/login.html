@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Inloggen - fit2goon monitoring{% endblock %}
+{% block content %}
+<div class="box" style="margin: 60px auto;">
+  <h2 style="margin-top:0">Inloggen</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Gebruikersnaam</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Wachtwoord</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="primary">Inloggen</button>
+  </form>
+  <p class="muted">Verbinding is versleuteld met HTTPS. Na 5 foute pogingen wordt het account 5 minuten geblokkeerd.</p>
+</div>
+{% endblock %}

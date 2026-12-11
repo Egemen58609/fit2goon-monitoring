@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block refresh %}<meta http-equiv="refresh" content="30">{% endblock %}
+{% block title %}{{ agent.hostname }} - fit2goon monitoring{% endblock %}
+{% macro cls(v, w, c) -%}{% if v is not none and v >= c %}crit{% elif v is not none and v >= w %}warn{% endif %}{%- endmacro %}
+{% block content %}
+<h2>{{ agent.hostname }}
+  <span class="{{ 'on' if agent.online else 'off' }}">{{ 'online' if agent.online else 'offline' }}</span></h2>
+<p class="muted">{{ agent.os }} {{ agent.os_version }} | IP {{ agent.ip_address }} | eerst gezien {{ agent.first_seen }} | laatst gezien {{ agent.last_seen }}</p>
+
+<div class="cards">
+  <div class="card">CPU gem. 24u<b>{{ stats.cpu_avg or '-' }} %</b></div>
+  <div class="card">CPU max 24u<b>{{ stats.cpu_max or '-' }} %</b></div>
+  <div class="card">RAM gem. 24u<b>{{ stats.mem_avg or '-' }} %</b></div>
+  <div class="card">RAM max 24u<b>{{ stats.mem_max or '-' }} %</b></div>
+  <div class="card">Metingen 24u<b>{{ stats.n }}</b></div>
+</div>
+
+<h2>Grafieken <span class="live" id="live-stamp">live</span></h2>
+<div class="ranges">Periode:
+  {% for label, m in ranges %}
+  <a href="{{ url_for('web.agent_detail', hostname=agent.hostname, minutes=m) }}" class="{{ 'active' if m == minutes }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<div class="charts">
+  {% for kind in kinds %}
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_agent', hostname=agent.hostname, kind=kind, minutes=minutes) }}" alt="Grafiek {{ kind }} van {{ agent.hostname }}"></div>
+  {% endfor %}
+</div>
+
+<h2>Services (laatste meting)</h2>
+<table>
+  <tr><th>Service</th><th>Status</th></tr>
+  {% for s in services %}
+  <tr><td>{{ s.service_name }}</td>
+      <td class="{{ 'on' if s.status|lower in ['active','running'] else 'off' }}">{{ s.status }}</td></tr>
+  {% else %}
+  <tr><td colspan="2">Geen services gemeld.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Laatste 100 metingen</h2>
+<table>
+  <tr><th>Tijd</th><th>CPU %</th><th>RAM %</th><th>RAM gebruikt / totaal (MB)</th><th>Disk %</th><th>Disk vrij (GB)</th><th>Uptime</th><th>Load 1m</th><th>Processen</th><th>Users</th><th>Net uit / in (MB)</th><th>Top proces</th></tr>
+  {% for m in rows %}
+  <tr>
+    <td>{{ m.measured_at }}</td>
+    <td class="{{ cls(m.cpu_percent, 70, 90) }}">{{ m.cpu_percent }}</td>
+    <td class="{{ cls(m.mem_percent, 75, 90) }}">{{ m.mem_percent }}</td>
+    <td>{{ m.mem_used_mb }} / {{ m.mem_total_mb }}</td>
+    <td class="{{ cls(m.disk_percent, 80, 90) }}">{{ m.disk_percent }}</td>
+    <td>{{ m.disk_free_gb }}</td>
+    <td>{{ m.uptime_seconds|uptime }}</td>
+    <td>{{ m.load_1min if m.load_1min is not none else '-' }}</td>
+    <td>{{ m.process_count }}</td>
+    <td>{{ m.logged_in_users }}</td>
+    <td>{{ m.net_sent_mb }} / {{ m.net_recv_mb }}</td>
+    <td>{{ m.top_process }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

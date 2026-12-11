@@ -1,0 +1,21 @@
+# ---- Geheimen: NOOIT in git ----
+*.env
+monitoring.env
+*.key
+*.pem
+ca.srl
+agent_private.pem
+*.p12
+*.pfx
+
+# ---- Logs en runtime-bestanden ----
+logs/
+*.log
+
+# ---- Python ----
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+bandit-report.*

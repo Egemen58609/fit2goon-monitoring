@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module web</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">web</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/web.py">/opt/monitoring/web.py</a></td></tr></table>
+    <p><span class="code">web&nbsp;-&nbsp;de&nbsp;website&nbsp;(Flask&nbsp;Blueprint):&nbsp;inloggen,&nbsp;dashboard,&nbsp;gebruikersbeheer,<br>
+agent-sleutels&nbsp;en&nbsp;het&nbsp;beveiligingslogboek.<br>
+&nbsp;<br>
+Pagina's:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/login,&nbsp;/logout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inloggen&nbsp;en&nbsp;uitloggen<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overzicht&nbsp;van&nbsp;alle&nbsp;agents&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ingelogd)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/agent/&lt;hostname&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;details&nbsp;van&nbsp;één&nbsp;agent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ingelogd)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/account&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eigen&nbsp;wachtwoord&nbsp;wijzigen&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ingelogd)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/users&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gebruikers&nbsp;beheren&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(admin)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/agents/keys&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;agents&nbsp;registreren&nbsp;en&nbsp;intrekken&nbsp;&nbsp;&nbsp;&nbsp;(admin)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/security&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beveiligingslogboek&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(admin)<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;web&nbsp;import&nbsp;bp&nbsp;as&nbsp;web_bp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;app.register_blueprint(web_bp)</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="agent_security.html">agent_security</a><br>
+</td><td class="multicolumn"><a href="audit.html">audit</a><br>
+</td><td class="multicolumn"><a href="auth.html">auth</a><br>
+</td><td class="multicolumn"><a href="database.html">database</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-account"><strong>account</strong></a>()</dt><dd><span class="code">Eigen&nbsp;wachtwoord&nbsp;wijzigen.&nbsp;Het&nbsp;huidige&nbsp;wachtwoord&nbsp;moet&nbsp;opnieuw&nbsp;ingevuld&nbsp;worden.</span></dd></dl>
+ <dl><dt><a name="-agent_detail"><strong>agent_detail</strong></a>(hostname)</dt><dd><span class="code">Detailpagina&nbsp;van&nbsp;één&nbsp;agent:&nbsp;24-uurs&nbsp;statistieken,&nbsp;services&nbsp;en&nbsp;de&nbsp;laatste&nbsp;100&nbsp;metingen.</span></dd></dl>
+ <dl><dt><a name="-agent_keys"><strong>agent_keys</strong></a>()</dt><dd><span class="code">Agents&nbsp;registreren&nbsp;met&nbsp;hun&nbsp;publieke&nbsp;sleutel,&nbsp;intrekken,&nbsp;weer&nbsp;toestaan&nbsp;of&nbsp;verwijderen.</span></dd></dl>
+ <dl><dt><a name="-index"><strong>index</strong></a>()</dt><dd><span class="code">Overzicht&nbsp;van&nbsp;alle&nbsp;agents,&nbsp;met&nbsp;per&nbsp;agent&nbsp;een&nbsp;tabel&nbsp;van&nbsp;de&nbsp;laatste&nbsp;10&nbsp;metingen.</span></dd></dl>
+ <dl><dt><a name="-login"><strong>login</strong></a>()</dt><dd><span class="code">Inlogpagina.&nbsp;Bij&nbsp;POST&nbsp;wordt&nbsp;het&nbsp;wachtwoord&nbsp;gecontroleerd&nbsp;via&nbsp;auth.check_login.</span></dd></dl>
+ <dl><dt><a name="-logout"><strong>logout</strong></a>()</dt><dd><span class="code">Uitloggen&nbsp;(via&nbsp;POST,&nbsp;zodat&nbsp;een&nbsp;link&nbsp;op&nbsp;een&nbsp;andere&nbsp;site&nbsp;je&nbsp;niet&nbsp;kan&nbsp;uitloggen).</span></dd></dl>
+ <dl><dt><a name="-security"><strong>security</strong></a>()</dt><dd><span class="code">Laatste&nbsp;100&nbsp;beveiligingsgebeurtenissen&nbsp;(logins,&nbsp;geweigerde&nbsp;agents,&nbsp;beheeracties).</span></dd></dl>
+ <dl><dt><a name="-users"><strong>users</strong></a>()</dt><dd><span class="code">Gebruikersbeheer:&nbsp;toevoegen,&nbsp;rol&nbsp;wijzigen,&nbsp;wachtwoord&nbsp;resetten&nbsp;en&nbsp;verwijderen.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>bp</strong> = &lt;Blueprint 'web'&gt;<br>
+<strong>request</strong> = &lt;LocalProxy unbound&gt;<br>
+<strong>session</strong> = &lt;LocalProxy unbound&gt;</td></tr></table>
+</body></html>

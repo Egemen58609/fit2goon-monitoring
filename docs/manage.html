@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module manage</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">manage</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/manage.py">/opt/monitoring/manage.py</a></td></tr></table>
+    <p><span class="code">manage&nbsp;-&nbsp;beheer&nbsp;vanaf&nbsp;de&nbsp;commandline&nbsp;(op&nbsp;de&nbsp;server&nbsp;zelf).<br>
+&nbsp;<br>
+Nodig&nbsp;om&nbsp;de&nbsp;eerste&nbsp;admin&nbsp;aan&nbsp;te&nbsp;maken,&nbsp;want&nbsp;de&nbsp;website&nbsp;zelf&nbsp;vereist&nbsp;al&nbsp;een&nbsp;login.<br>
+&nbsp;<br>
+Gebruik&nbsp;(met&nbsp;de&nbsp;instellingen&nbsp;uit&nbsp;monitoring.env&nbsp;geladen):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sudo&nbsp;bash&nbsp;-c&nbsp;'set&nbsp;-a;&nbsp;.&nbsp;/etc/monitoring/monitoring.env;&nbsp;python3&nbsp;manage.py&nbsp;create-admin&nbsp;sebas'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sudo&nbsp;bash&nbsp;-c&nbsp;'set&nbsp;-a;&nbsp;.&nbsp;/etc/monitoring/monitoring.env;&nbsp;python3&nbsp;manage.py&nbsp;list-users'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sudo&nbsp;bash&nbsp;-c&nbsp;'set&nbsp;-a;&nbsp;.&nbsp;/etc/monitoring/monitoring.env;&nbsp;python3&nbsp;manage.py&nbsp;unlock&nbsp;sebas'</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+<a href="auth.html">auth</a><br>
+</td><td class="multicolumn"><a href="database.html">database</a><br>
+<a href="getpass.html">getpass</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-cmd_create_admin"><strong>cmd_create_admin</strong></a>(username)</dt><dd><span class="code">Vraag&nbsp;twee&nbsp;keer&nbsp;een&nbsp;wachtwoord&nbsp;en&nbsp;maak&nbsp;een&nbsp;admin-gebruiker&nbsp;aan.<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;naam&nbsp;van&nbsp;de&nbsp;nieuwe&nbsp;admin</span></dd></dl>
+ <dl><dt><a name="-cmd_list_users"><strong>cmd_list_users</strong></a>()</dt><dd><span class="code">Toon&nbsp;alle&nbsp;gebruikers&nbsp;met&nbsp;rol&nbsp;en&nbsp;laatste&nbsp;login.</span></dd></dl>
+ <dl><dt><a name="-cmd_unlock"><strong>cmd_unlock</strong></a>(username)</dt><dd><span class="code">Hef&nbsp;de&nbsp;blokkade&nbsp;van&nbsp;een&nbsp;account&nbsp;op&nbsp;(na&nbsp;te&nbsp;veel&nbsp;foute&nbsp;pogingen).<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;gebruikersnaam</span></dd></dl>
+ <dl><dt><a name="-main"><strong>main</strong></a>()</dt><dd><span class="code">Lees&nbsp;de&nbsp;commandline-argumenten&nbsp;en&nbsp;voer&nbsp;het&nbsp;juiste&nbsp;commando&nbsp;uit.</span></dd></dl>
+</td></tr></table>
+</body></html>

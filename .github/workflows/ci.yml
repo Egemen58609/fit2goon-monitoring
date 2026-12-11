@@ -1,0 +1,79 @@
+# CI-straat van de fit2goon monitoring.
+# Draait bij elke push en pull request: code checks, tests en security checks.
+name: CI - checks, tests en security
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Code checks (flake8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install flake8
+        run: pip install flake8
+      - name: Syntaxfouten en onbekende namen (stopt de build)
+        run: flake8 server agents/linux tests --count --select=E9,F63,F7,F82 --show-source --statistics
+      - name: Stijl en complexiteit (instellingen in setup.cfg)
+        run: flake8 server agents/linux tests --count --statistics
+
+  test:
+    name: Tests (pytest + doctests) op Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 3.9 = de Python van Rocky Linux 9 op rocky1, 3.12 = nieuwste versie
+        python: [ "3.9", "3.12" ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install dependencies
+        run: |
+          pip install -r server/requirements.txt
+          pip install pytest
+      - name: Test with pytest
+        run: python -m pytest -v
+
+  security:
+    name: Security checks (Bandit + pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install bandit pip-audit
+      - name: Bandit - onveilige constructies in de Python-code
+        run: bandit -r server agents/linux
+      - name: Bandit - rapport als HTML (bewijs)
+        if: always()
+        run: bandit -r server agents/linux -f html -o bandit-report.html || true
+      - name: pip-audit - bekende kwetsbaarheden in dependencies (server)
+        run: pip-audit -r server/requirements.txt
+      - name: pip-audit - bekende kwetsbaarheden in dependencies (Linux-agent)
+        run: pip-audit -r agents/linux/requirements.txt
+      - name: Controle - geen geheimen in de repository
+        run: |
+          if git ls-files | grep -E '\.(env|key|pem)$'; then
+            echo "Er staan geheime bestanden in git!"; exit 1
+          fi
+          echo "Geen .env, .key of .pem bestanden gevonden."
+      - name: Upload Bandit-rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bandit-report
+          path: bandit-report.html

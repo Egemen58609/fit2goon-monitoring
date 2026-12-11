@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block refresh %}<meta http-equiv="refresh" content="30">{% endblock %}
+{% macro cls(v, w, c) -%}{% if v is not none and v >= c %}crit{% elif v is not none and v >= w %}warn{% endif %}{%- endmacro %}
+{% block content %}
+<h2>Belasting nu <span class="muted"><a href="{{ url_for('web.grafieken') }}">alle grafieken</a></span></h2>
+<div class="charts">
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_overview', kind='current') }}" alt="Huidige belasting per agent"></div>
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_overview', kind='cpu', minutes=60) }}" alt="CPU van alle agents, laatste uur"></div>
+</div>
+
+<h2>Overzicht agents</h2>
+<table>
+  <tr><th>Hostname</th><th>Status</th><th>OS</th><th>IP</th><th>CPU %</th><th>RAM %</th><th>Disk %</th><th>Uptime</th><th>Laatst gezien</th><th>Metingen</th></tr>
+  {% for a in agents %}
+  <tr>
+    <td><a href="{{ url_for('web.agent_detail', hostname=a.hostname) }}">{{ a.hostname }}</a></td>
+    <td class="{{ 'on' if a.online else 'off' }}">{{ 'online' if a.online else 'offline' }}</td>
+    <td>{{ a.os }}</td>
+    <td>{{ a.ip_address }}</td>
+    <td class="{{ cls(a.cpu_percent, 70, 90) }}">{{ a.cpu_percent }}</td>
+    <td class="{{ cls(a.mem_percent, 75, 90) }}">{{ a.mem_percent }}</td>
+    <td class="{{ cls(a.disk_percent, 80, 90) }}">{{ a.disk_percent }}</td>
+    <td>{{ a.uptime_seconds|uptime }}</td>
+    <td>{{ a.last_seen }}</td>
+    <td>{{ a.total }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="10">Nog geen agents in de database.</td></tr>
+  {% endfor %}
+</table>
+
+{% for a in agents %}
+<h2>{{ a.hostname }} <span class="muted">laatste 10 metingen, <a href="{{ url_for('web.agent_detail', hostname=a.hostname) }}">alle details</a></span></h2>
+<table>
+  <tr><th>Tijd</th><th>CPU %</th><th>RAM %</th><th>RAM gebruikt / totaal (MB)</th><th>Disk %</th><th>Disk vrij (GB)</th><th>Load 1m</th><th>Processen</th><th>Users</th><th>Net uit / in (MB)</th><th>Top proces</th></tr>
+  {% for m in a.recent %}
+  <tr>
+    <td>{{ m.measured_at }}</td>
+    <td class="{{ cls(m.cpu_percent, 70, 90) }}">{{ m.cpu_percent }}</td>
+    <td class="{{ cls(m.mem_percent, 75, 90) }}">{{ m.mem_percent }}</td>
+    <td>{{ m.mem_used_mb }} / {{ m.mem_total_mb }}</td>
+    <td class="{{ cls(m.disk_percent, 80, 90) }}">{{ m.disk_percent }}</td>
+    <td>{{ m.disk_free_gb }}</td>
+    <td>{{ m.load_1min if m.load_1min is not none else '-' }}</td>
+    <td>{{ m.process_count }}</td>
+    <td>{{ m.logged_in_users }}</td>
+    <td>{{ m.net_sent_mb }} / {{ m.net_recv_mb }}</td>
+    <td>{{ m.top_process }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+<p class="muted">Pagina gegenereerd op {{ now.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+{% endblock %}

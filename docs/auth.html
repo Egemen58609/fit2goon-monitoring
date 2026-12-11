@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module auth</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">auth</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/auth.py">/opt/monitoring/auth.py</a></td></tr></table>
+    <p><span class="code">auth&nbsp;-&nbsp;gebruikersbeheer&nbsp;en&nbsp;inloggen&nbsp;voor&nbsp;de&nbsp;website.<br>
+&nbsp;<br>
+Wat&nbsp;deze&nbsp;module&nbsp;regelt:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;wachtwoorden&nbsp;worden&nbsp;nooit&nbsp;leesbaar&nbsp;opgeslagen,&nbsp;alleen&nbsp;als&nbsp;hash<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(PBKDF2-SHA256&nbsp;met&nbsp;600.000&nbsp;rondes&nbsp;en&nbsp;een&nbsp;unieke&nbsp;salt&nbsp;per&nbsp;gebruiker)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;inloggen&nbsp;met&nbsp;controle&nbsp;op&nbsp;wachtwoord,&nbsp;en&nbsp;blokkeren&nbsp;na&nbsp;te&nbsp;veel&nbsp;mislukte&nbsp;pogingen<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;rollen:&nbsp;'admin'&nbsp;(mag&nbsp;gebruikers&nbsp;en&nbsp;agents&nbsp;beheren)&nbsp;en&nbsp;'viewer'&nbsp;(alleen&nbsp;kijken)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;decorators&nbsp;login_required&nbsp;en&nbsp;admin_required&nbsp;om&nbsp;pagina's&nbsp;af&nbsp;te&nbsp;schermen<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;CSRF-token&nbsp;voor&nbsp;alle&nbsp;formulieren&nbsp;(POST&nbsp;zonder&nbsp;geldig&nbsp;token&nbsp;wordt&nbsp;geweigerd)<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;auth<br>
+&nbsp;&nbsp;&nbsp;&nbsp;auth.<a href="#-create_user">create_user</a>("sebas",&nbsp;"EenLangWachtwoord!",&nbsp;"admin")<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;@app.route("/geheim")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;@auth.login_required<br>
+&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;geheim():&nbsp;...</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="audit.html">audit</a><br>
+<a href="config.html">config</a><br>
+</td><td class="multicolumn"><a href="database.html">database</a><br>
+<a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="secrets.html">secrets</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-admin_required"><strong>admin_required</strong></a>(view)</dt><dd><span class="code">Decorator:&nbsp;pagina&nbsp;alleen&nbsp;voor&nbsp;admins.&nbsp;Anderen&nbsp;krijgen&nbsp;403&nbsp;Forbidden.</span></dd></dl>
+ <dl><dt><a name="-check_csrf"><strong>check_csrf</strong></a>()</dt><dd><span class="code">Controleer&nbsp;bij&nbsp;elk&nbsp;POST-formulier&nbsp;of&nbsp;het&nbsp;CSRF-token&nbsp;klopt,&nbsp;anders&nbsp;400.<br>
+&nbsp;<br>
+Bedoeld&nbsp;voor&nbsp;app.before_request.&nbsp;De&nbsp;agent-API&nbsp;(/api/...)&nbsp;gebruikt&nbsp;geen<br>
+cookies&nbsp;maar&nbsp;een&nbsp;digitale&nbsp;handtekening,&nbsp;en&nbsp;wordt&nbsp;daarom&nbsp;overgeslagen.</span></dd></dl>
+ <dl><dt><a name="-check_login"><strong>check_login</strong></a>(username, password, source_ip)</dt><dd><span class="code">Controleer&nbsp;een&nbsp;inlogpoging.<br>
+&nbsp;<br>
+Na&nbsp;MAX_FAILED_LOGINS&nbsp;mislukte&nbsp;pogingen&nbsp;wordt&nbsp;het&nbsp;account&nbsp;LOCKOUT_MINUTES<br>
+minuten&nbsp;geblokkeerd.&nbsp;Elke&nbsp;poging&nbsp;komt&nbsp;in&nbsp;het&nbsp;beveiligingslogboek.<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;ingevulde&nbsp;gebruikersnaam<br>
+:param&nbsp;password:&nbsp;ingevuld&nbsp;wachtwoord<br>
+:param&nbsp;source_ip:&nbsp;IP-adres&nbsp;van&nbsp;de&nbsp;bezoeker<br>
+:return:&nbsp;tuple&nbsp;(user_dict,&nbsp;None)&nbsp;bij&nbsp;succes,&nbsp;of&nbsp;(None,&nbsp;foutmelding)</span></dd></dl>
+ <dl><dt><a name="-count_admins"><strong>count_admins</strong></a>()</dt><dd><span class="code">Tel&nbsp;het&nbsp;aantal&nbsp;admins&nbsp;(er&nbsp;moet&nbsp;er&nbsp;altijd&nbsp;minstens&nbsp;één&nbsp;blijven).<br>
+&nbsp;<br>
+:return:&nbsp;int</span></dd></dl>
+ <dl><dt><a name="-create_user"><strong>create_user</strong></a>(username, password, role='viewer')</dt><dd><span class="code">Maak&nbsp;een&nbsp;nieuwe&nbsp;gebruiker&nbsp;aan.<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;gebruikersnaam<br>
+:param&nbsp;password:&nbsp;wachtwoord&nbsp;in&nbsp;platte&nbsp;tekst&nbsp;(wordt&nbsp;direct&nbsp;gehasht)<br>
+:param&nbsp;role:&nbsp;'admin'&nbsp;of&nbsp;'viewer'<br>
+:raises&nbsp;ValueError:&nbsp;als&nbsp;naam,&nbsp;wachtwoord&nbsp;of&nbsp;rol&nbsp;ongeldig&nbsp;is&nbsp;of&nbsp;de&nbsp;naam&nbsp;al&nbsp;bestaat</span></dd></dl>
+ <dl><dt><a name="-csrf_token"><strong>csrf_token</strong></a>()</dt><dd><span class="code">Geef&nbsp;het&nbsp;CSRF-token&nbsp;van&nbsp;deze&nbsp;sessie&nbsp;(maakt&nbsp;er&nbsp;een&nbsp;aan&nbsp;als&nbsp;het&nbsp;nog&nbsp;niet&nbsp;bestaat).<br>
+&nbsp;<br>
+:return:&nbsp;str,&nbsp;wordt&nbsp;als&nbsp;verborgen&nbsp;veld&nbsp;in&nbsp;elk&nbsp;formulier&nbsp;gezet</span></dd></dl>
+ <dl><dt><a name="-current_user"><strong>current_user</strong></a>()</dt><dd><span class="code">Geef&nbsp;de&nbsp;ingelogde&nbsp;gebruiker&nbsp;uit&nbsp;de&nbsp;database,&nbsp;of&nbsp;None.<br>
+&nbsp;<br>
+Wordt&nbsp;bij&nbsp;elk&nbsp;verzoek&nbsp;opnieuw&nbsp;opgehaald,&nbsp;zodat&nbsp;een&nbsp;verwijderde&nbsp;gebruiker<br>
+of&nbsp;een&nbsp;gewijzigde&nbsp;rol&nbsp;direct&nbsp;effect&nbsp;heeft.<br>
+&nbsp;<br>
+:return:&nbsp;dict&nbsp;of&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-delete_user"><strong>delete_user</strong></a>(user_id)</dt><dd><span class="code">Verwijder&nbsp;een&nbsp;gebruiker.<br>
+&nbsp;<br>
+:param&nbsp;user_id:&nbsp;id&nbsp;van&nbsp;de&nbsp;gebruiker</span></dd></dl>
+ <dl><dt><a name="-get_user"><strong>get_user</strong></a>(user_id)</dt><dd><span class="code">Haal&nbsp;één&nbsp;gebruiker&nbsp;op&nbsp;via&nbsp;zijn&nbsp;id.<br>
+&nbsp;<br>
+:param&nbsp;user_id:&nbsp;id&nbsp;uit&nbsp;de&nbsp;tabel&nbsp;users<br>
+:return:&nbsp;dict&nbsp;of&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-list_users"><strong>list_users</strong></a>()</dt><dd><span class="code">Geef&nbsp;alle&nbsp;gebruikers&nbsp;(zonder&nbsp;wachtwoordhash).<br>
+&nbsp;<br>
+:return:&nbsp;lijst&nbsp;met&nbsp;dicts</span></dd></dl>
+ <dl><dt><a name="-login_required"><strong>login_required</strong></a>(view)</dt><dd><span class="code">Decorator:&nbsp;pagina&nbsp;alleen&nbsp;voor&nbsp;ingelogde&nbsp;gebruikers,&nbsp;anders&nbsp;naar&nbsp;/login.</span></dd></dl>
+ <dl><dt><a name="-login_user"><strong>login_user</strong></a>(user)</dt><dd><span class="code">Zet&nbsp;de&nbsp;gebruiker&nbsp;in&nbsp;de&nbsp;(ondertekende)&nbsp;sessiecookie.<br>
+&nbsp;<br>
+De&nbsp;sessie&nbsp;wordt&nbsp;eerst&nbsp;leeggemaakt&nbsp;(tegen&nbsp;session&nbsp;fixation).<br>
+&nbsp;<br>
+:param&nbsp;user:&nbsp;dict&nbsp;uit&nbsp;de&nbsp;tabel&nbsp;users</span></dd></dl>
+ <dl><dt><a name="-logout_user"><strong>logout_user</strong></a>()</dt><dd><span class="code">Log&nbsp;de&nbsp;huidige&nbsp;gebruiker&nbsp;uit&nbsp;door&nbsp;de&nbsp;sessie&nbsp;te&nbsp;wissen.</span></dd></dl>
+ <dl><dt><a name="-set_password"><strong>set_password</strong></a>(user_id, password)</dt><dd><span class="code">Zet&nbsp;een&nbsp;nieuw&nbsp;wachtwoord&nbsp;en&nbsp;hef&nbsp;een&nbsp;eventuele&nbsp;blokkade&nbsp;op.<br>
+&nbsp;<br>
+:param&nbsp;user_id:&nbsp;id&nbsp;van&nbsp;de&nbsp;gebruiker<br>
+:param&nbsp;password:&nbsp;nieuw&nbsp;wachtwoord&nbsp;in&nbsp;platte&nbsp;tekst<br>
+:raises&nbsp;ValueError:&nbsp;als&nbsp;het&nbsp;wachtwoord&nbsp;niet&nbsp;aan&nbsp;de&nbsp;eisen&nbsp;voldoet</span></dd></dl>
+ <dl><dt><a name="-set_role"><strong>set_role</strong></a>(user_id, role)</dt><dd><span class="code">Wijzig&nbsp;de&nbsp;rol&nbsp;van&nbsp;een&nbsp;gebruiker.<br>
+&nbsp;<br>
+:param&nbsp;user_id:&nbsp;id&nbsp;van&nbsp;de&nbsp;gebruiker<br>
+:param&nbsp;role:&nbsp;'admin'&nbsp;of&nbsp;'viewer'<br>
+:raises&nbsp;ValueError:&nbsp;bij&nbsp;een&nbsp;onbekende&nbsp;rol</span></dd></dl>
+ <dl><dt><a name="-validate_password"><strong>validate_password</strong></a>(password)</dt><dd><span class="code">Controleer&nbsp;of&nbsp;een&nbsp;wachtwoord&nbsp;sterk&nbsp;genoeg&nbsp;is.<br>
+&nbsp;<br>
+Eisen:&nbsp;minimaal&nbsp;MIN_PASSWORD_LENGTH&nbsp;tekens,&nbsp;een&nbsp;hoofdletter,&nbsp;een&nbsp;kleine&nbsp;letter&nbsp;en&nbsp;een&nbsp;cijfer.<br>
+&nbsp;<br>
+:param&nbsp;password:&nbsp;voorgesteld&nbsp;wachtwoord<br>
+:return:&nbsp;foutmelding,&nbsp;of&nbsp;None&nbsp;als&nbsp;het&nbsp;goed&nbsp;is</span></dd></dl>
+ <dl><dt><a name="-validate_username"><strong>validate_username</strong></a>(username)</dt><dd><span class="code">Controleer&nbsp;of&nbsp;een&nbsp;gebruikersnaam&nbsp;geldig&nbsp;is.<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;voorgestelde&nbsp;gebruikersnaam<br>
+:return:&nbsp;foutmelding,&nbsp;of&nbsp;None&nbsp;als&nbsp;hij&nbsp;goed&nbsp;is</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>HASH_METHOD</strong> = 'pbkdf2:sha256:600000'<br>
+<strong>ROLES</strong> = ('admin', 'viewer')<br>
+<strong>USERNAME_RE</strong> = re.compile('^[a-zA-Z0-9_.-]{3,50}$')<br>
+<strong>request</strong> = &lt;LocalProxy unbound&gt;<br>
+<strong>session</strong> = &lt;LocalProxy unbound&gt;</td></tr></table>
+</body></html>

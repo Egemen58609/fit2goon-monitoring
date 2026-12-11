@@ -1,0 +1,5 @@
+# Alleen nodig voor ontwikkelen en de CI/CD-straat, niet op de server.
+pytest
+flake8
+bandit
+pip-audit

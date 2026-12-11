@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block refresh %}<meta http-equiv="refresh" content="30">{% endblock %}
+{% block title %}Beveiligingslog - fit2goon monitoring{% endblock %}
+{% block content %}
+<h2>Beveiligingslog (laatste 100)</h2>
+<table>
+  <tr><th>Tijd</th><th>Gebeurtenis</th><th>Gebruiker / agent</th><th>IP</th><th>Detail</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.event_time }}</td>
+    <td class="{{ 'off' if e.event_type in ['LOGIN_FAIL','LOGIN_LOCKED','AGENT_REJECTED','CSRF_FAIL','ACCESS_DENIED','AGENT_REVOKED'] else 'on' }}">{{ e.event_type }}</td>
+    <td>{{ e.username }}</td>
+    <td>{{ e.source_ip }}</td>
+    <td>{{ e.detail }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Nog geen gebeurtenissen.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

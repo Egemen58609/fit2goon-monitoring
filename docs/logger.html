@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module logger</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">logger</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/logger.py">/opt/monitoring/logger.py</a></td></tr></table>
+    <p><span class="code">logger&nbsp;-&nbsp;centrale&nbsp;logging&nbsp;van&nbsp;de&nbsp;monitoring&nbsp;server.<br>
+&nbsp;<br>
+Alle&nbsp;modules&nbsp;gebruiken&nbsp;dezelfde&nbsp;logger,&nbsp;die&nbsp;schrijft&nbsp;naar&nbsp;logs/server.log<br>
+(roterend,&nbsp;max&nbsp;3&nbsp;x&nbsp;2&nbsp;MB)&nbsp;en&nbsp;naar&nbsp;de&nbsp;console&nbsp;(journalctl&nbsp;bij&nbsp;systemd).<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;logger&nbsp;import&nbsp;log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;log.info("bericht")</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="config.html">config</a><br>
+</td><td class="multicolumn"><a href="logging.html">logging</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-get_logger"><strong>get_logger</strong></a>(name='monitor-server')</dt><dd><span class="code">Maak&nbsp;(eenmalig)&nbsp;de&nbsp;logger&nbsp;aan&nbsp;en&nbsp;geef&nbsp;hem&nbsp;terug.<br>
+&nbsp;<br>
+:param&nbsp;name:&nbsp;naam&nbsp;van&nbsp;de&nbsp;logger<br>
+:return:&nbsp;logging.Logger&nbsp;die&nbsp;naar&nbsp;bestand&nbsp;en&nbsp;console&nbsp;schrijft</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>log</strong> = &lt;Logger monitor-server (INFO)&gt;</td></tr></table>
+</body></html>

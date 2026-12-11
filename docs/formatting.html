@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module formatting</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">formatting</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/formatting.py">/opt/monitoring/formatting.py</a></td></tr></table>
+    <p><span class="code">formatting&nbsp;-&nbsp;kleine&nbsp;hulpfuncties&nbsp;voor&nbsp;de&nbsp;weergave&nbsp;op&nbsp;de&nbsp;website.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;formatting&nbsp;import&nbsp;fmt_uptime,&nbsp;is_online<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#-fmt_uptime">fmt_uptime</a>(93784)&nbsp;&nbsp;#&nbsp;'1d&nbsp;2u&nbsp;3m'</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="config.html">config</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-fmt_uptime"><strong>fmt_uptime</strong></a>(sec)</dt><dd><span class="code">Zet&nbsp;seconden&nbsp;om&nbsp;naar&nbsp;leesbare&nbsp;tekst.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#-fmt_uptime">fmt_uptime</a>(93784)<br>
+'1d&nbsp;2u&nbsp;3m'<br>
+&gt;&gt;&gt;&nbsp;<a href="#-fmt_uptime">fmt_uptime</a>(3700)<br>
+'1u&nbsp;1m'<br>
+&nbsp;<br>
+:param&nbsp;sec:&nbsp;aantal&nbsp;seconden&nbsp;(of&nbsp;None)<br>
+:return:&nbsp;str,&nbsp;bijv.&nbsp;'1d&nbsp;2u&nbsp;3m',&nbsp;of&nbsp;'-'&nbsp;als&nbsp;er&nbsp;geen&nbsp;waarde&nbsp;is</span></dd></dl>
+ <dl><dt><a name="-is_online"><strong>is_online</strong></a>(last_seen)</dt><dd><span class="code">Bepaal&nbsp;of&nbsp;een&nbsp;agent&nbsp;online&nbsp;is.<br>
+&nbsp;<br>
+:param&nbsp;last_seen:&nbsp;datetime&nbsp;van&nbsp;de&nbsp;laatste&nbsp;meting&nbsp;(of&nbsp;None)<br>
+:return:&nbsp;True&nbsp;als&nbsp;de&nbsp;laatste&nbsp;meting&nbsp;jonger&nbsp;is&nbsp;dan&nbsp;config.ONLINE_SECONDS</span></dd></dl>
+</td></tr></table>
+</body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>fit2goon monitoring - documentatie modules</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:30px auto;color:#1d2733}td,th{padding:6px 10px;border-bottom:1px solid #ddd;text-align:left}table{border-collapse:collapse;width:100%}code{background:#eef2f6;padding:1px 4px}</style>
+</head><body>
+<h1>fit2goon monitoring: documentatie eigen modules (Sprint 6)</h1>
+<p>Gegenereerd met <code>python3 -m pydoc -w &lt;module&gt;</code>. De PowerShell-modules zijn gedocumenteerd met comment-based help (<code>Get-Help &lt;functie&gt; -Full</code>).</p>
+<h2>Server</h2>
+<table>
+<tr><th>Module</th><th>Verantwoordelijk voor</th></tr>
+<tr><td><a href="app.html">app</a></td><td>Start de applicatie, veilige Flask-instellingen, registreert de blueprints</td></tr>
+<tr><td><a href="config.html">config</a></td><td>Alle instellingen, uit /etc/monitoring/monitoring.env</td></tr>
+<tr><td><a href="logger.html">logger</a></td><td>Centrale logging naar logs/server.log</td></tr>
+<tr><td><a href="database.html">database</a></td><td>MariaDB: verbinding, tabellen, opslaan en ophalen van metingen</td></tr>
+<tr><td><a href="auth.html">auth</a></td><td>Gebruikersbeheer, wachtwoord-hashing, login, blokkade, rollen, CSRF</td></tr>
+<tr><td><a href="agent_security.html">agent_security</a></td><td>Publieke sleutels van agents, controle van digitale handtekening, replay-bescherming</td></tr>
+<tr><td><a href="audit.html">audit</a></td><td>Beveiligingslogboek (tabel security_events)</td></tr>
+<tr><td><a href="formatting.html">formatting</a></td><td>Weergavehulpjes (uptime, online/offline)</td></tr>
+<tr><td><a href="api.html">api</a></td><td>Blueprint /api: ontvangt ondertekende metingen</td></tr>
+<tr><td><a href="web.html">web</a></td><td>Blueprint met alle webpagina's</td></tr>
+<tr><td><a href="manage.html">manage</a></td><td>Commandline-beheer (eerste admin aanmaken, ontgrendelen)</td></tr>
+</table>
+<h2>Linux-agent</h2>
+<table>
+<tr><th>Module</th><th>Verantwoordelijk voor</th></tr>
+<tr><td><a href="agent_linux.html">agent_linux</a></td><td>Hoofdprogramma: lus, argumenten, logging</td></tr>
+<tr><td><a href="collector.html">collector</a></td><td>Systeeminformatie verzamelen met psutil</td></tr>
+<tr><td><a href="signer.html">signer</a></td><td>RSA-sleutel maken/laden, ondertekenen, versturen via HTTPS</td></tr>
+<tr><td><a href="attack_demo.html">attack_demo</a></td><td>Test dat nep-, aangepaste en herhaalde berichten geweigerd worden</td></tr>
+</table>
+<h2>Windows-agent (PowerShell)</h2>
+<table>
+<tr><th>Module</th><th>Functies</th></tr>
+<tr><td>MonitorCollector.psm1</td><td>Get-Metrics, Get-ServiceStates</td></tr>
+<tr><td>MonitorSecurity.psm1</td><td>New-AgentKey, Get-AgentKey, Get-AgentPublicKey, New-AgentSignature, New-Nonce, Send-SignedMetrics, Install-ServerCertificate</td></tr>
+</table>
+</body></html>

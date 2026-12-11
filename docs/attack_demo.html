@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module attack_demo</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">attack_demo</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/agent/attack_demo.py">/opt/agent/attack_demo.py</a></td></tr></table>
+    <p><span class="code">attack_demo&nbsp;-&nbsp;laat&nbsp;zien&nbsp;dat&nbsp;de&nbsp;server&nbsp;alleen&nbsp;echte,&nbsp;ondertekende&nbsp;berichten&nbsp;accepteert.<br>
+&nbsp;<br>
+Voert&nbsp;6&nbsp;tests&nbsp;uit&nbsp;tegen&nbsp;/api/metrics&nbsp;en&nbsp;toont&nbsp;per&nbsp;test&nbsp;de&nbsp;HTTP-status:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;geen&nbsp;handtekening&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt;&nbsp;401&nbsp;verwacht<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.&nbsp;ondertekend&nbsp;met&nbsp;een&nbsp;onbekende&nbsp;sleutel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt;&nbsp;401&nbsp;verwacht<br>
+&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;geldig&nbsp;ondertekend,&nbsp;daarna&nbsp;data&nbsp;aangepast&nbsp;-&gt;&nbsp;401&nbsp;verwacht<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.&nbsp;bericht&nbsp;met&nbsp;een&nbsp;timestamp&nbsp;van&nbsp;10&nbsp;min&nbsp;oud&nbsp;&nbsp;-&gt;&nbsp;401&nbsp;verwacht<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.&nbsp;echt,&nbsp;geldig&nbsp;bericht&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt;&nbsp;201&nbsp;verwacht<br>
+&nbsp;&nbsp;&nbsp;&nbsp;6.&nbsp;exact&nbsp;hetzelfde&nbsp;bericht&nbsp;nog&nbsp;een&nbsp;keer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt;&nbsp;401&nbsp;verwacht&nbsp;(replay)<br>
+&nbsp;<br>
+Gebruik&nbsp;(op&nbsp;een&nbsp;geregistreerde&nbsp;agent):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python3&nbsp;attack_demo.py&nbsp;--server&nbsp;<a href="https://192.168.88.246:5000">https://192.168.88.246:5000</a>&nbsp;--cacert&nbsp;ca.crt&nbsp;--key&nbsp;agent_private.pem</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+<a href="collector.html">collector</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="cryptography.hazmat.primitives.asymmetric.rsa.html">cryptography.hazmat.primitives.asymmetric.rsa</a><br>
+</td><td class="multicolumn"><a href="signer.html">signer</a><br>
+<a href="socket.html">socket</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+<a href="urllib.html">urllib</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>()</dt><dd><span class="code">Voer&nbsp;alle&nbsp;tests&nbsp;uit&nbsp;en&nbsp;print&nbsp;een&nbsp;overzicht.</span></dd></dl>
+ <dl><dt><a name="-try_request"><strong>try_request</strong></a>(req, cafile)</dt><dd><span class="code">Verstuur&nbsp;een&nbsp;verzoek&nbsp;en&nbsp;geef&nbsp;(status,&nbsp;reden)&nbsp;terug,&nbsp;ook&nbsp;bij&nbsp;een&nbsp;fout.</span></dd></dl>
+</td></tr></table>
+</body></html>

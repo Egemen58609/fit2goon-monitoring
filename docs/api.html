@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module api</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">api</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/api.py">/opt/monitoring/api.py</a></td></tr></table>
+    <p><span class="code">api&nbsp;-&nbsp;de&nbsp;API&nbsp;waar&nbsp;de&nbsp;agents&nbsp;hun&nbsp;metingen&nbsp;naartoe&nbsp;sturen&nbsp;(Flask&nbsp;Blueprint).<br>
+&nbsp;<br>
+Endpoints:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;POST&nbsp;/api/metrics&nbsp;&nbsp;&nbsp;meting&nbsp;van&nbsp;een&nbsp;agent,&nbsp;alleen&nbsp;met&nbsp;geldige&nbsp;digitale&nbsp;handtekening<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GET&nbsp;&nbsp;/api/health&nbsp;&nbsp;&nbsp;&nbsp;controle&nbsp;of&nbsp;server&nbsp;en&nbsp;database&nbsp;werken&nbsp;(geen&nbsp;gevoelige&nbsp;info)<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;api&nbsp;import&nbsp;bp&nbsp;as&nbsp;api_bp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;app.register_blueprint(api_bp)</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="agent_security.html">agent_security</a><br>
+</td><td class="multicolumn"><a href="audit.html">audit</a><br>
+</td><td class="multicolumn"><a href="database.html">database</a><br>
+</td><td class="multicolumn"><a href="pymysql.html">pymysql</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-health"><strong>health</strong></a>()</dt><dd><span class="code">Healthcheck&nbsp;voor&nbsp;monitoring.&nbsp;Geeft&nbsp;geen&nbsp;foutdetails&nbsp;prijs.<br>
+&nbsp;<br>
+:return:&nbsp;200&nbsp;als&nbsp;de&nbsp;database&nbsp;bereikbaar&nbsp;is,&nbsp;anders&nbsp;500</span></dd></dl>
+ <dl><dt><a name="-receive_metrics"><strong>receive_metrics</strong></a>()</dt><dd><span class="code">Ontvang&nbsp;een&nbsp;meting.<br>
+&nbsp;<br>
+Eerst&nbsp;wordt&nbsp;de&nbsp;handtekening&nbsp;gecontroleerd&nbsp;(agent_security.verify_request).<br>
+Klopt&nbsp;die&nbsp;niet,&nbsp;dan&nbsp;antwoordt&nbsp;de&nbsp;server&nbsp;401&nbsp;en&nbsp;komt&nbsp;het&nbsp;in&nbsp;het&nbsp;beveiligingslogboek.<br>
+&nbsp;<br>
+:return:&nbsp;201&nbsp;met&nbsp;measurement_id,&nbsp;400/401&nbsp;bij&nbsp;fouten,&nbsp;500&nbsp;bij&nbsp;een&nbsp;databasefout</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>bp</strong> = &lt;Blueprint 'api'&gt;<br>
+<strong>log</strong> = &lt;Logger monitor-server (INFO)&gt;<br>
+<strong>request</strong> = &lt;LocalProxy unbound&gt;</td></tr></table>
+</body></html>

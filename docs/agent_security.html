@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module agent_security</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">agent_security</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/agent_security.py">/opt/monitoring/agent_security.py</a></td></tr></table>
+    <p><span class="code">agent_security&nbsp;-&nbsp;zorgt&nbsp;dat&nbsp;alleen&nbsp;geregistreerde&nbsp;agents&nbsp;data&nbsp;mogen&nbsp;posten.<br>
+&nbsp;<br>
+Hoe&nbsp;het&nbsp;werkt&nbsp;(digitale&nbsp;handtekening&nbsp;met&nbsp;RSA):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;Elke&nbsp;agent&nbsp;maakt&nbsp;zelf&nbsp;een&nbsp;RSA-sleutelpaar&nbsp;(2048&nbsp;bit).&nbsp;De&nbsp;private&nbsp;key<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blijft&nbsp;op&nbsp;de&nbsp;agent,&nbsp;de&nbsp;server&nbsp;krijgt&nbsp;alleen&nbsp;de&nbsp;publieke&nbsp;sleutel.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.&nbsp;Een&nbsp;admin&nbsp;registreert&nbsp;die&nbsp;publieke&nbsp;sleutel&nbsp;op&nbsp;de&nbsp;website&nbsp;(/agents/keys).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;Bij&nbsp;elke&nbsp;meting&nbsp;ondertekent&nbsp;de&nbsp;agent:&nbsp;&nbsp;timestamp&nbsp;+&nbsp;"\n"&nbsp;+&nbsp;nonce&nbsp;+&nbsp;"\n"&nbsp;+&nbsp;body<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;met&nbsp;zijn&nbsp;private&nbsp;key&nbsp;(RSA&nbsp;PKCS#1&nbsp;v1.5,&nbsp;SHA-256),&nbsp;en&nbsp;stuurt&nbsp;mee:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X-Agent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hostname&nbsp;van&nbsp;de&nbsp;agent<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X-Timestamp&nbsp;&nbsp;unix-tijd&nbsp;in&nbsp;seconden<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X-Nonce&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;willekeurige&nbsp;eenmalige&nbsp;waarde<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X-Signature&nbsp;&nbsp;handtekening&nbsp;in&nbsp;base64<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.&nbsp;De&nbsp;server&nbsp;controleert:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;is&nbsp;de&nbsp;agent&nbsp;geregistreerd&nbsp;en&nbsp;niet&nbsp;ingetrokken?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;is&nbsp;de&nbsp;timestamp&nbsp;niet&nbsp;ouder&nbsp;dan&nbsp;MAX_CLOCK_SKEW&nbsp;seconden?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;is&nbsp;de&nbsp;nonce&nbsp;niet&nbsp;al&nbsp;eerder&nbsp;gebruikt?&nbsp;(tegen&nbsp;replay)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;klopt&nbsp;de&nbsp;handtekening&nbsp;met&nbsp;de&nbsp;publieke&nbsp;sleutel?&nbsp;&nbsp;(echtheid&nbsp;+&nbsp;niet&nbsp;aangepast)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;komt&nbsp;de&nbsp;hostname&nbsp;in&nbsp;de&nbsp;body&nbsp;overeen&nbsp;met&nbsp;X-Agent?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.&nbsp;Het&nbsp;verkeer&nbsp;zelf&nbsp;gaat&nbsp;over&nbsp;HTTPS&nbsp;(TLS),&nbsp;dus&nbsp;is&nbsp;versleuteld.<br>
+&nbsp;<br>
+Omdat&nbsp;de&nbsp;server&nbsp;alleen&nbsp;publieke&nbsp;sleutels&nbsp;kent,&nbsp;kan&nbsp;zelfs&nbsp;iemand&nbsp;die&nbsp;de&nbsp;database<br>
+steelt&nbsp;geen&nbsp;geldige&nbsp;berichten&nbsp;namens&nbsp;een&nbsp;agent&nbsp;maken.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;agent_security<br>
+&nbsp;&nbsp;&nbsp;&nbsp;hostname,&nbsp;fout&nbsp;=&nbsp;agent_security.<a href="#-verify_request">verify_request</a>(request)</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="base64.html">base64</a><br>
+<a href="config.html">config</a><br>
+<a href="database.html">database</a><br>
+</td><td class="multicolumn"><a href="cryptography.hazmat.primitives.hashes.html">cryptography.hazmat.primitives.hashes</a><br>
+<a href="hashlib.html">hashlib</a><br>
+<a href="cryptography.hazmat.primitives.asymmetric.padding.html">cryptography.hazmat.primitives.asymmetric.padding</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+<a href="cryptography.hazmat.primitives.asymmetric.rsa.html">cryptography.hazmat.primitives.asymmetric.rsa</a><br>
+<a href="cryptography.hazmat.primitives.serialization.html">cryptography.hazmat.primitives.serialization</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+<a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-delete_agent_key"><strong>delete_agent_key</strong></a>(key_id)</dt><dd><span class="code">Verwijder&nbsp;de&nbsp;sleutel&nbsp;van&nbsp;een&nbsp;agent&nbsp;definitief.<br>
+&nbsp;<br>
+:param&nbsp;key_id:&nbsp;id&nbsp;uit&nbsp;agent_keys<br>
+:return:&nbsp;hostname&nbsp;van&nbsp;de&nbsp;agent,&nbsp;of&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-fingerprint"><strong>fingerprint</strong></a>(key)</dt><dd><span class="code">SHA-256&nbsp;vingerafdruk&nbsp;van&nbsp;een&nbsp;publieke&nbsp;sleutel&nbsp;(hex).<br>
+&nbsp;<br>
+Dezelfde&nbsp;waarde&nbsp;toont&nbsp;de&nbsp;agent&nbsp;na&nbsp;het&nbsp;aanmaken&nbsp;van&nbsp;zijn&nbsp;sleutel,&nbsp;zodat&nbsp;je<br>
+kunt&nbsp;controleren&nbsp;dat&nbsp;je&nbsp;de&nbsp;juiste&nbsp;sleutel&nbsp;hebt&nbsp;geregistreerd.<br>
+&nbsp;<br>
+:param&nbsp;key:&nbsp;RSAPublicKey<br>
+:return:&nbsp;str&nbsp;met&nbsp;64&nbsp;hex-tekens</span></dd></dl>
+ <dl><dt><a name="-list_agent_keys"><strong>list_agent_keys</strong></a>()</dt><dd><span class="code">Geef&nbsp;alle&nbsp;geregistreerde&nbsp;agents&nbsp;met&nbsp;vingerafdruk&nbsp;en&nbsp;status.<br>
+&nbsp;<br>
+:return:&nbsp;lijst&nbsp;met&nbsp;dicts</span></dd></dl>
+ <dl><dt><a name="-load_public_key"><strong>load_public_key</strong></a>(text)</dt><dd><span class="code">Lees&nbsp;een&nbsp;publieke&nbsp;RSA-sleutel&nbsp;in.<br>
+&nbsp;<br>
+Ondersteunt&nbsp;PEM&nbsp;(Linux-agent)&nbsp;en&nbsp;het&nbsp;XML-formaat&nbsp;van&nbsp;.NET<br>
+(&lt;RSAKeyValue&gt;&lt;Modulus&gt;..&lt;/Modulus&gt;&lt;Exponent&gt;..&lt;/Exponent&gt;&lt;/RSAKeyValue&gt;,&nbsp;Windows-agent).<br>
+&nbsp;<br>
+:param&nbsp;text:&nbsp;de&nbsp;sleutel&nbsp;als&nbsp;tekst<br>
+:return:&nbsp;cryptography&nbsp;RSAPublicKey<br>
+:raises&nbsp;ValueError:&nbsp;als&nbsp;het&nbsp;geen&nbsp;geldige&nbsp;RSA-sleutel&nbsp;van&nbsp;minimaal&nbsp;2048&nbsp;bit&nbsp;is</span></dd></dl>
+ <dl><dt><a name="-register_agent"><strong>register_agent</strong></a>(hostname, public_key_text, created_by)</dt><dd><span class="code">Registreer&nbsp;(of&nbsp;vervang)&nbsp;de&nbsp;publieke&nbsp;sleutel&nbsp;van&nbsp;een&nbsp;agent.<br>
+&nbsp;<br>
+:param&nbsp;hostname:&nbsp;hostname&nbsp;zoals&nbsp;de&nbsp;agent&nbsp;die&nbsp;meestuurt<br>
+:param&nbsp;public_key_text:&nbsp;publieke&nbsp;sleutel&nbsp;(PEM&nbsp;of&nbsp;XML)<br>
+:param&nbsp;created_by:&nbsp;gebruikersnaam&nbsp;van&nbsp;de&nbsp;admin<br>
+:return:&nbsp;vingerafdruk&nbsp;van&nbsp;de&nbsp;sleutel<br>
+:raises&nbsp;ValueError:&nbsp;bij&nbsp;een&nbsp;ongeldige&nbsp;hostname&nbsp;of&nbsp;sleutel</span></dd></dl>
+ <dl><dt><a name="-set_agent_enabled"><strong>set_agent_enabled</strong></a>(key_id, enabled)</dt><dd><span class="code">Trek&nbsp;de&nbsp;sleutel&nbsp;van&nbsp;een&nbsp;agent&nbsp;in&nbsp;(enabled=False)&nbsp;of&nbsp;zet&nbsp;hem&nbsp;weer&nbsp;aan.<br>
+&nbsp;<br>
+:param&nbsp;key_id:&nbsp;id&nbsp;uit&nbsp;agent_keys<br>
+:param&nbsp;enabled:&nbsp;True&nbsp;of&nbsp;False<br>
+:return:&nbsp;hostname&nbsp;van&nbsp;de&nbsp;agent,&nbsp;of&nbsp;None&nbsp;als&nbsp;het&nbsp;id&nbsp;niet&nbsp;bestaat</span></dd></dl>
+ <dl><dt><a name="-signed_message"><strong>signed_message</strong></a>(timestamp, nonce, body)</dt><dd><span class="code">Bouw&nbsp;de&nbsp;bytes&nbsp;die&nbsp;ondertekend&nbsp;worden.&nbsp;Agent&nbsp;en&nbsp;server&nbsp;doen&nbsp;precies&nbsp;hetzelfde.<br>
+&nbsp;<br>
+:param&nbsp;timestamp:&nbsp;str,&nbsp;unix-tijd<br>
+:param&nbsp;nonce:&nbsp;str<br>
+:param&nbsp;body:&nbsp;bytes,&nbsp;de&nbsp;ruwe&nbsp;JSON-body<br>
+:return:&nbsp;bytes</span></dd></dl>
+ <dl><dt><a name="-to_pem"><strong>to_pem</strong></a>(key)</dt><dd><span class="code">Zet&nbsp;een&nbsp;publieke&nbsp;sleutel&nbsp;om&nbsp;naar&nbsp;PEM-tekst.<br>
+&nbsp;<br>
+:param&nbsp;key:&nbsp;RSAPublicKey<br>
+:return:&nbsp;str</span></dd></dl>
+ <dl><dt><a name="-verify_request"><strong>verify_request</strong></a>(req)</dt><dd><span class="code">Controleer&nbsp;of&nbsp;een&nbsp;POST&nbsp;op&nbsp;/api/metrics&nbsp;van&nbsp;een&nbsp;geregistreerde&nbsp;agent&nbsp;komt.<br>
+&nbsp;<br>
+:param&nbsp;req:&nbsp;Flask&nbsp;request<br>
+:return:&nbsp;tuple&nbsp;(hostname,&nbsp;None)&nbsp;als&nbsp;alles&nbsp;klopt,&nbsp;anders&nbsp;(hostname_of_None,&nbsp;reden)</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>MIN_KEY_BITS</strong> = 2048</td></tr></table>
+</body></html>

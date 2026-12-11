@@ -1,0 +1,35 @@
+# CD: automatisch uitrollen naar rocky1 (boven niveau, optioneel).
+#
+# rocky1 staat in een prive-LAN, GitHub kan er niet bij. Daarom draait op
+# rocky1 een self-hosted runner: die haalt zelf (uitgaand) werk op bij GitHub.
+# Deze workflow start alleen als de CI-straat op main helemaal groen is.
+# Staat de schoolkit uit, dan wacht de job tot de runner weer online komt.
+name: CD - deploy naar rocky1
+
+on:
+  workflow_run:
+    workflows: [ "CI - checks, tests en security" ]
+    types: [ completed ]
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-rocky1
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy naar rocky1
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: [ self-hosted, linux, rocky1 ]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Uitrollen (back-up, kopieren, herstarten, healthcheck)
+        # Het script staat vast op rocky1 (eigendom van root). De runner mag
+        # via sudo alleen dit ene script starten, niets anders.
+        run: sudo /usr/local/sbin/monitoring-deploy "$GITHUB_WORKSPACE" "${{ github.sha }}"

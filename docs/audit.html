@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module audit</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">audit</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/audit.py">/opt/monitoring/audit.py</a></td></tr></table>
+    <p><span class="code">audit&nbsp;-&nbsp;beveiligingslogboek.<br>
+&nbsp;<br>
+Elke&nbsp;login&nbsp;(gelukt&nbsp;of&nbsp;mislukt),&nbsp;elke&nbsp;wijziging&nbsp;in&nbsp;gebruikers&nbsp;of&nbsp;agent-sleutels<br>
+en&nbsp;elk&nbsp;geweigerd&nbsp;agent-bericht&nbsp;wordt&nbsp;vastgelegd&nbsp;in&nbsp;de&nbsp;tabel&nbsp;security_events<br>
+én&nbsp;in&nbsp;logs/server.log.&nbsp;Admins&nbsp;zien&nbsp;de&nbsp;laatste&nbsp;gebeurtenissen&nbsp;op&nbsp;/security.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;audit<br>
+&nbsp;&nbsp;&nbsp;&nbsp;audit.<a href="#-log_event">log_event</a>("LOGIN_OK",&nbsp;username="sebas",&nbsp;source_ip="192.168.88.10")</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="database.html">database</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-log_event"><strong>log_event</strong></a>(event_type, username=None, source_ip=None, detail='')</dt><dd><span class="code">Leg&nbsp;een&nbsp;beveiligingsgebeurtenis&nbsp;vast&nbsp;in&nbsp;de&nbsp;database&nbsp;en&nbsp;in&nbsp;het&nbsp;logbestand.<br>
+&nbsp;<br>
+Een&nbsp;databasefout&nbsp;wordt&nbsp;alleen&nbsp;gelogd,&nbsp;zodat&nbsp;de&nbsp;applicatie&nbsp;niet&nbsp;crasht.<br>
+&nbsp;<br>
+:param&nbsp;event_type:&nbsp;korte&nbsp;code,&nbsp;bijv.&nbsp;LOGIN_OK,&nbsp;LOGIN_FAIL,&nbsp;AGENT_REJECTED<br>
+:param&nbsp;username:&nbsp;gebruiker&nbsp;of&nbsp;agent-hostname&nbsp;waar&nbsp;het&nbsp;om&nbsp;gaat<br>
+:param&nbsp;source_ip:&nbsp;IP-adres&nbsp;waar&nbsp;het&nbsp;verzoek&nbsp;vandaan&nbsp;kwam<br>
+:param&nbsp;detail:&nbsp;korte&nbsp;uitleg&nbsp;(max&nbsp;255&nbsp;tekens)</span></dd></dl>
+ <dl><dt><a name="-recent_events"><strong>recent_events</strong></a>(limit=100)</dt><dd><span class="code">Geef&nbsp;de&nbsp;laatste&nbsp;beveiligingsgebeurtenissen,&nbsp;nieuwste&nbsp;eerst.<br>
+&nbsp;<br>
+:param&nbsp;limit:&nbsp;maximaal&nbsp;aantal&nbsp;rijen<br>
+:return:&nbsp;lijst&nbsp;met&nbsp;dicts</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>WARNING_TYPES</strong> = {'ACCESS_DENIED', 'AGENT_REJECTED', 'CSRF_FAIL', 'LOGIN_FAIL', 'LOGIN_LOCKED'}<br>
+<strong>log</strong> = &lt;Logger monitor-server (INFO)&gt;</td></tr></table>
+</body></html>

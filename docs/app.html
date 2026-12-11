@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module app</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">app</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/app.py">/opt/monitoring/app.py</a></td></tr></table>
+    <p><span class="code">fit2goon&nbsp;monitoring&nbsp;server&nbsp;(Sprint&nbsp;6&nbsp;Automation:&nbsp;Security&nbsp;en&nbsp;Modules)<br>
+&nbsp;<br>
+Dit&nbsp;bestand&nbsp;start&nbsp;alleen&nbsp;de&nbsp;applicatie.&nbsp;Het&nbsp;echte&nbsp;werk&nbsp;zit&nbsp;in&nbsp;eigen&nbsp;modules:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;config.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instellingen&nbsp;(uit&nbsp;/etc/monitoring/monitoring.env)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;logger.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;centrale&nbsp;logging&nbsp;naar&nbsp;logs/server.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;database.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MariaDB:&nbsp;verbinding,&nbsp;tabellen,&nbsp;queries&nbsp;voor&nbsp;metingen<br>
+&nbsp;&nbsp;&nbsp;&nbsp;auth.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gebruikersbeheer,&nbsp;wachtwoord-hashing,&nbsp;login,&nbsp;rollen,&nbsp;CSRF<br>
+&nbsp;&nbsp;&nbsp;&nbsp;agent_security.py&nbsp;&nbsp;digitale&nbsp;handtekeningen&nbsp;van&nbsp;agents&nbsp;controleren&nbsp;(RSA)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;audit.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beveiligingslogboek&nbsp;(tabel&nbsp;security_events)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;formatting.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;weergavehulpjes&nbsp;(uptime,&nbsp;online/offline)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;api.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Blueprint&nbsp;/api/...&nbsp;voor&nbsp;de&nbsp;agents<br>
+&nbsp;&nbsp;&nbsp;&nbsp;web.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Blueprint&nbsp;met&nbsp;de&nbsp;webpagina's<br>
+&nbsp;<br>
+Starten:&nbsp;&nbsp;sudo&nbsp;python3&nbsp;app.py&nbsp;&nbsp;&nbsp;(luistert&nbsp;op&nbsp;HTTPS,&nbsp;poort&nbsp;uit&nbsp;config.LISTEN_PORT)</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="auth.html">auth</a><br>
+</td><td class="multicolumn"><a href="config.html">config</a><br>
+</td><td class="multicolumn"><a href="database.html">database</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-create_app"><strong>create_app</strong></a>()</dt><dd><span class="code">Bouw&nbsp;de&nbsp;Flask-applicatie&nbsp;met&nbsp;veilige&nbsp;instellingen&nbsp;en&nbsp;alle&nbsp;blueprints.<br>
+&nbsp;<br>
+:return:&nbsp;Flask&nbsp;app<br>
+:raises&nbsp;SystemExit:&nbsp;als&nbsp;SECRET_KEY&nbsp;of&nbsp;DB_PASS&nbsp;niet&nbsp;is&nbsp;ingesteld</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>api_bp</strong> = &lt;Blueprint 'api'&gt;<br>
+<strong>log</strong> = &lt;Logger monitor-server (INFO)&gt;<br>
+<strong>web_bp</strong> = &lt;Blueprint 'web'&gt;</td></tr></table>
+</body></html>

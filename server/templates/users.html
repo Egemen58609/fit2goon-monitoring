@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Gebruikers - fit2goon monitoring{% endblock %}
+{% block content %}
+<h2>Gebruikersbeheer</h2>
+<table>
+  <tr><th>Gebruiker</th><th>Rol</th><th>Aangemaakt</th><th>Laatste login</th><th>Mislukte pogingen</th><th>Geblokkeerd tot</th><th>Acties</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.username }}</td>
+    <td>{{ u.role }}</td>
+    <td>{{ u.created_at }}</td>
+    <td>{{ u.last_login or '-' }}</td>
+    <td>{{ u.failed_logins }}</td>
+    <td class="{{ 'off' if u.locked_until else '' }}">{{ u.locked_until or '-' }}</td>
+    <td>
+      <form class="inline" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <input type="hidden" name="action" value="role">
+        <select name="role">{% for r in roles %}<option {{ 'selected' if r == u.role }}>{{ r }}</option>{% endfor %}</select>
+        <button>Rol opslaan</button>
+      </form>
+      <form class="inline" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <input type="hidden" name="action" value="reset">
+        <input name="password" type="password" placeholder="nieuw wachtwoord" autocomplete="new-password" required>
+        <button>Reset</button>
+      </form>
+      {% if u.username != session.get('username') %}
+      <form class="inline" method="post" onsubmit="return confirm('{{ u.username }} verwijderen?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <input type="hidden" name="action" value="delete">
+        <button>Verwijderen</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Nieuwe gebruiker</h2>
+<div class="box">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="create">
+    <label>Gebruikersnaam</label>
+    <input name="username" required>
+    <label>Wachtwoord (min. 10 tekens, hoofdletter, kleine letter, cijfer)</label>
+    <input name="password" type="password" autocomplete="new-password" required>
+    <label>Rol</label>
+    <select name="role"><option value="viewer">viewer (alleen dashboard bekijken)</option><option value="admin">admin (alles beheren)</option></select>
+    <button class="primary">Aanmaken</button>
+  </form>
+</div>
+<p class="muted">Wachtwoorden worden opgeslagen als PBKDF2-SHA256 hash met salt (600.000 rondes), nooit als leesbare tekst.</p>
+{% endblock %}

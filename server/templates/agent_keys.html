@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Agent-sleutels - fit2goon monitoring{% endblock %}
+{% block content %}
+<h2>Geregistreerde agents</h2>
+<p class="muted">Alleen agents in deze lijst mogen data sturen. Elk bericht moet ondertekend zijn met de private key die bij deze publieke sleutel hoort (RSA-2048, SHA-256).</p>
+<table>
+  <tr><th>Hostname</th><th>Status</th><th>Vingerafdruk (SHA-256)</th><th>Geregistreerd</th><th>Door</th><th>Laatst gebruikt</th><th>Acties</th></tr>
+  {% for k in keys %}
+  <tr>
+    <td>{{ k.hostname }}</td>
+    <td class="{{ 'on' if k.enabled else 'off' }}">{{ 'toegestaan' if k.enabled else 'ingetrokken' }}</td>
+    <td><code>{{ k.fingerprint[:32] }}<br>{{ k.fingerprint[32:] }}</code></td>
+    <td>{{ k.created_at }}</td>
+    <td>{{ k.created_by }}</td>
+    <td>{{ k.last_used or '-' }}</td>
+    <td>
+      <form class="inline" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="key_id" value="{{ k.id }}">
+        <input type="hidden" name="action" value="{{ 'disable' if k.enabled else 'enable' }}">
+        <button>{{ 'Intrekken' if k.enabled else 'Weer toestaan' }}</button>
+      </form>
+      <form class="inline" method="post" onsubmit="return confirm('Sleutel van {{ k.hostname }} verwijderen?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="key_id" value="{{ k.id }}">
+        <input type="hidden" name="action" value="delete">
+        <button>Verwijderen</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">Nog geen agents geregistreerd.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Agent registreren</h2>
+<div class="box">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="register">
+    <label>Hostname (precies zoals de agent hem toont)</label>
+    <input name="hostname" required>
+    <label>Publieke sleutel (PEM van de Linux-agent of RSAKeyValue-XML van de Windows-agent)</label>
+    <textarea name="public_key" required placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+    <button class="primary">Registreren</button>
+  </form>
+</div>
+{% endblock %}

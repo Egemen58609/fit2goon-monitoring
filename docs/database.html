@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module database</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">database</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/monitoring/database.py">/opt/monitoring/database.py</a></td></tr></table>
+    <p><span class="code">database&nbsp;-&nbsp;alles&nbsp;wat&nbsp;met&nbsp;MariaDB&nbsp;te&nbsp;maken&nbsp;heeft:&nbsp;verbinding,&nbsp;tabellen&nbsp;en<br>
+de&nbsp;queries&nbsp;voor&nbsp;metingen.<br>
+&nbsp;<br>
+Tabellen&nbsp;(allemaal&nbsp;InnoDB):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;agents&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;één&nbsp;rij&nbsp;per&nbsp;machine&nbsp;die&nbsp;data&nbsp;stuurt<br>
+&nbsp;&nbsp;&nbsp;&nbsp;measurements&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;één&nbsp;rij&nbsp;per&nbsp;meting&nbsp;van&nbsp;een&nbsp;agent<br>
+&nbsp;&nbsp;&nbsp;&nbsp;service_status&nbsp;&nbsp;&nbsp;status&nbsp;van&nbsp;services&nbsp;per&nbsp;meting<br>
+&nbsp;&nbsp;&nbsp;&nbsp;users&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gebruikers&nbsp;van&nbsp;de&nbsp;website&nbsp;(Sprint&nbsp;6)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;agent_keys&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;publieke&nbsp;sleutels&nbsp;van&nbsp;toegestane&nbsp;agents&nbsp;(Sprint&nbsp;6)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;security_events&nbsp;&nbsp;logboek&nbsp;van&nbsp;logins&nbsp;en&nbsp;geweigerde&nbsp;agent-berichten&nbsp;(Sprint&nbsp;6)<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;database<br>
+&nbsp;&nbsp;&nbsp;&nbsp;database.<a href="#-init_db">init_db</a>()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;with&nbsp;database.<a href="#-connect">connect</a>()&nbsp;as&nbsp;conn,&nbsp;conn.cursor()&nbsp;as&nbsp;cur:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cur.execute("SELECT&nbsp;1")</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="config.html">config</a><br>
+</td><td class="multicolumn"><a href="pymysql.html">pymysql</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-connect"><strong>connect</strong></a>()</dt><dd><span class="code">Open&nbsp;een&nbsp;nieuwe&nbsp;verbinding&nbsp;met&nbsp;MariaDB.<br>
+&nbsp;<br>
+Rijen&nbsp;komen&nbsp;terug&nbsp;als&nbsp;dict&nbsp;(kolomnaam&nbsp;-&gt;&nbsp;waarde)&nbsp;en&nbsp;autocommit&nbsp;staat&nbsp;aan.<br>
+&nbsp;<br>
+:return:&nbsp;pymysql.connections.Connection</span></dd></dl>
+ <dl><dt><a name="-get_agent_detail"><strong>get_agent_detail</strong></a>(hostname)</dt><dd><span class="code">Haal&nbsp;de&nbsp;details&nbsp;van&nbsp;één&nbsp;agent&nbsp;op.<br>
+&nbsp;<br>
+:param&nbsp;hostname:&nbsp;hostname&nbsp;van&nbsp;de&nbsp;agent<br>
+:return:&nbsp;tuple&nbsp;(agent,&nbsp;rows,&nbsp;stats,&nbsp;services)&nbsp;of&nbsp;None&nbsp;als&nbsp;de&nbsp;agent&nbsp;niet&nbsp;bestaat</span></dd></dl>
+ <dl><dt><a name="-get_overview"><strong>get_overview</strong></a>()</dt><dd><span class="code">Haal&nbsp;alle&nbsp;agents&nbsp;op&nbsp;met&nbsp;hun&nbsp;laatste&nbsp;meting,&nbsp;de&nbsp;laatste&nbsp;10&nbsp;metingen&nbsp;en&nbsp;het&nbsp;totaal.<br>
+&nbsp;<br>
+:return:&nbsp;lijst&nbsp;met&nbsp;dicts,&nbsp;één&nbsp;per&nbsp;agent</span></dd></dl>
+ <dl><dt><a name="-init_db"><strong>init_db</strong></a>()</dt><dd><span class="code">Maak&nbsp;alle&nbsp;tabellen&nbsp;aan&nbsp;die&nbsp;nog&nbsp;niet&nbsp;bestaan&nbsp;(veilig&nbsp;om&nbsp;vaker&nbsp;te&nbsp;draaien).</span></dd></dl>
+ <dl><dt><a name="-ping"><strong>ping</strong></a>()</dt><dd><span class="code">Controleer&nbsp;of&nbsp;de&nbsp;database&nbsp;bereikbaar&nbsp;is.<br>
+&nbsp;<br>
+:return:&nbsp;True&nbsp;als&nbsp;SELECT&nbsp;1&nbsp;lukt<br>
+:raises&nbsp;pymysql.MySQLError:&nbsp;als&nbsp;de&nbsp;database&nbsp;niet&nbsp;bereikbaar&nbsp;is</span></dd></dl>
+ <dl><dt><a name="-save_measurement"><strong>save_measurement</strong></a>(data, ip)</dt><dd><span class="code">Sla&nbsp;één&nbsp;meting&nbsp;van&nbsp;een&nbsp;agent&nbsp;op.<br>
+&nbsp;<br>
+Maakt&nbsp;de&nbsp;agent&nbsp;aan&nbsp;als&nbsp;hij&nbsp;nog&nbsp;niet&nbsp;bestaat,&nbsp;anders&nbsp;wordt&nbsp;alleen<br>
+last_seen&nbsp;bijgewerkt.&nbsp;Daarna&nbsp;komen&nbsp;de&nbsp;meting&nbsp;en&nbsp;de&nbsp;services&nbsp;erin.<br>
+&nbsp;<br>
+:param&nbsp;data:&nbsp;dict&nbsp;met&nbsp;de&nbsp;JSON&nbsp;van&nbsp;de&nbsp;agent&nbsp;(moet&nbsp;'hostname'&nbsp;bevatten)<br>
+:param&nbsp;ip:&nbsp;IP-adres&nbsp;van&nbsp;de&nbsp;agent<br>
+:return:&nbsp;id&nbsp;van&nbsp;de&nbsp;nieuwe&nbsp;meting</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>NUMERIC_FIELDS</strong> = ['cpu_percent', 'mem_percent', 'mem_used_mb', 'mem_total_mb', 'disk_percent', 'disk_free_gb', 'uptime_seconds', 'load_1min', 'process_count', 'logged_in_users', 'net_sent_mb', 'net_recv_mb']<br>
+<strong>SCHEMA</strong> = ['<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS agents (<span class="repr">\n</span>       ...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ', '<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS measurements (<span class="repr">\n</span> ...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ', '<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS service_status (...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ', '<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS users (<span class="repr">\n</span>        ...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ', '<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS agent_keys (<span class="repr">\n</span>   ...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ', '<span class="repr">\n</span>    CREATE TABLE IF NOT EXISTS security_events ...<span class="repr">\n</span>    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4<span class="repr">\n</span>    ']<br>
+<strong>log</strong> = &lt;Logger monitor-server (INFO)&gt;</td></tr></table>
+</body></html>

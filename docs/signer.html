@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module signer</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">signer</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/opt/agent/signer.py">/opt/agent/signer.py</a></td></tr></table>
+    <p><span class="code">signer&nbsp;-&nbsp;sleutelbeheer,&nbsp;digitale&nbsp;handtekening&nbsp;en&nbsp;veilig&nbsp;versturen&nbsp;voor&nbsp;de&nbsp;agent.<br>
+&nbsp;<br>
+*&nbsp;<a href="#-generate_key">generate_key</a>()&nbsp;&nbsp;maakt&nbsp;een&nbsp;RSA-2048&nbsp;sleutelpaar;&nbsp;de&nbsp;private&nbsp;key&nbsp;wordt<br>
+&nbsp;&nbsp;opgeslagen&nbsp;met&nbsp;rechten&nbsp;600&nbsp;(alleen&nbsp;root&nbsp;kan&nbsp;hem&nbsp;lezen)<br>
+*&nbsp;<a href="#-sign">sign</a>()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ondertekent&nbsp;timestamp&nbsp;+&nbsp;nonce&nbsp;+&nbsp;body&nbsp;met&nbsp;RSA/SHA-256<br>
+*&nbsp;<a href="#-send_signed">send_signed</a>()&nbsp;&nbsp;&nbsp;stuurt&nbsp;de&nbsp;meting&nbsp;via&nbsp;HTTPS.&nbsp;Het&nbsp;servercertificaat&nbsp;wordt<br>
+&nbsp;&nbsp;gecontroleerd&nbsp;tegen&nbsp;ca.crt&nbsp;(onze&nbsp;eigen&nbsp;CA),&nbsp;zodat&nbsp;de&nbsp;agent&nbsp;niet&nbsp;met&nbsp;een&nbsp;nep-server&nbsp;praat.<br>
+&nbsp;<br>
+Gebruik:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import&nbsp;signer<br>
+&nbsp;&nbsp;&nbsp;&nbsp;key&nbsp;=&nbsp;signer.<a href="#-load_key">load_key</a>("/opt/agent/agent_private.pem")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;status,&nbsp;body&nbsp;=&nbsp;signer.<a href="#-send_signed">send_signed</a>("<a href="https://192.168.88.246:5000">https://192.168.88.246:5000</a>",&nbsp;"rocky1",&nbsp;payload,&nbsp;key,&nbsp;"ca.crt")</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="base64.html">base64</a><br>
+<a href="cryptography.hazmat.primitives.hashes.html">cryptography.hazmat.primitives.hashes</a><br>
+<a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="os.html">os</a><br>
+<a href="cryptography.hazmat.primitives.asymmetric.padding.html">cryptography.hazmat.primitives.asymmetric.padding</a><br>
+</td><td class="multicolumn"><a href="cryptography.hazmat.primitives.asymmetric.rsa.html">cryptography.hazmat.primitives.asymmetric.rsa</a><br>
+<a href="secrets.html">secrets</a><br>
+<a href="cryptography.hazmat.primitives.serialization.html">cryptography.hazmat.primitives.serialization</a><br>
+</td><td class="multicolumn"><a href="ssl.html">ssl</a><br>
+<a href="time.html">time</a><br>
+<a href="urllib.html">urllib</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-build_request"><strong>build_request</strong></a>(
+    server,
+    hostname,
+    payload,
+    private_key,
+    timestamp=None,
+    nonce=None
+)</dt><dd><span class="code">Bouw&nbsp;een&nbsp;ondertekend&nbsp;HTTP-verzoek&nbsp;(nog&nbsp;niet&nbsp;versturen).<br>
+&nbsp;<br>
+:param&nbsp;server:&nbsp;basis-URL,&nbsp;bijv.&nbsp;<a href="https://192.168.88.246:5000">https://192.168.88.246:5000</a><br>
+:param&nbsp;hostname:&nbsp;naam&nbsp;van&nbsp;deze&nbsp;agent&nbsp;(moet&nbsp;geregistreerd&nbsp;zijn&nbsp;op&nbsp;de&nbsp;server)<br>
+:param&nbsp;payload:&nbsp;dict&nbsp;met&nbsp;de&nbsp;meting<br>
+:param&nbsp;private_key:&nbsp;RSAPrivateKey<br>
+:param&nbsp;timestamp:&nbsp;optioneel,&nbsp;standaard&nbsp;nu<br>
+:param&nbsp;nonce:&nbsp;optioneel,&nbsp;standaard&nbsp;willekeurig<br>
+:return:&nbsp;urllib.request.Request</span></dd></dl>
+ <dl><dt><a name="-generate_key"><strong>generate_key</strong></a>(path)</dt><dd><span class="code">Maak&nbsp;een&nbsp;nieuw&nbsp;RSA-sleutelpaar&nbsp;en&nbsp;sla&nbsp;de&nbsp;private&nbsp;key&nbsp;op.<br>
+&nbsp;<br>
+:param&nbsp;path:&nbsp;pad&nbsp;voor&nbsp;de&nbsp;private&nbsp;key&nbsp;(PEM)<br>
+:return:&nbsp;tuple&nbsp;(public_key_pem,&nbsp;fingerprint)<br>
+:raises&nbsp;FileExistsError:&nbsp;als&nbsp;er&nbsp;al&nbsp;een&nbsp;sleutel&nbsp;staat&nbsp;(niet&nbsp;per&nbsp;ongeluk&nbsp;overschrijven)</span></dd></dl>
+ <dl><dt><a name="-load_key"><strong>load_key</strong></a>(path)</dt><dd><span class="code">Laad&nbsp;de&nbsp;private&nbsp;key&nbsp;van&nbsp;de&nbsp;agent.<br>
+&nbsp;<br>
+:param&nbsp;path:&nbsp;pad&nbsp;naar&nbsp;de&nbsp;PEM-file<br>
+:return:&nbsp;RSAPrivateKey</span></dd></dl>
+ <dl><dt><a name="-public_info"><strong>public_info</strong></a>(private_key)</dt><dd><span class="code">Publieke&nbsp;sleutel&nbsp;(PEM)&nbsp;en&nbsp;vingerafdruk&nbsp;bij&nbsp;een&nbsp;private&nbsp;key.<br>
+&nbsp;<br>
+:param&nbsp;private_key:&nbsp;RSAPrivateKey<br>
+:return:&nbsp;tuple&nbsp;(public_key_pem,&nbsp;sha256_fingerprint_hex)</span></dd></dl>
+ <dl><dt><a name="-send"><strong>send</strong></a>(req, cafile)</dt><dd><span class="code">Verstuur&nbsp;een&nbsp;verzoek&nbsp;over&nbsp;HTTPS.<br>
+&nbsp;<br>
+:param&nbsp;req:&nbsp;urllib.request.Request<br>
+:param&nbsp;cafile:&nbsp;pad&nbsp;naar&nbsp;ca.crt<br>
+:return:&nbsp;tuple&nbsp;(http_status,&nbsp;response_body)<br>
+:raises&nbsp;urllib.error.HTTPError:&nbsp;bij&nbsp;4xx/5xx</span></dd></dl>
+ <dl><dt><a name="-send_signed"><strong>send_signed</strong></a>(server, hostname, payload, private_key, cafile)</dt><dd><span class="code">Onderteken&nbsp;en&nbsp;verstuur&nbsp;een&nbsp;meting&nbsp;in&nbsp;één&nbsp;stap.<br>
+&nbsp;<br>
+:return:&nbsp;tuple&nbsp;(http_status,&nbsp;response_body)</span></dd></dl>
+ <dl><dt><a name="-sign"><strong>sign</strong></a>(private_key, timestamp, nonce, body)</dt><dd><span class="code">Onderteken&nbsp;een&nbsp;bericht.<br>
+&nbsp;<br>
+Ondertekend&nbsp;wordt:&nbsp;timestamp&nbsp;+&nbsp;"\n"&nbsp;+&nbsp;nonce&nbsp;+&nbsp;"\n"&nbsp;+&nbsp;body<br>
+(precies&nbsp;hetzelfde&nbsp;als&nbsp;agent_security.signed_message&nbsp;op&nbsp;de&nbsp;server).<br>
+&nbsp;<br>
+:param&nbsp;private_key:&nbsp;RSAPrivateKey<br>
+:param&nbsp;timestamp:&nbsp;str,&nbsp;unix-tijd<br>
+:param&nbsp;nonce:&nbsp;str,&nbsp;eenmalige&nbsp;willekeurige&nbsp;waarde<br>
+:param&nbsp;body:&nbsp;bytes,&nbsp;de&nbsp;JSON&nbsp;die&nbsp;verstuurd&nbsp;wordt<br>
+:return:&nbsp;str,&nbsp;handtekening&nbsp;in&nbsp;base64</span></dd></dl>
+ <dl><dt><a name="-tls_context"><strong>tls_context</strong></a>(cafile)</dt><dd><span class="code">TLS-instellingen:&nbsp;alleen&nbsp;certificaten&nbsp;van&nbsp;onze&nbsp;eigen&nbsp;CA&nbsp;vertrouwen,&nbsp;minimaal&nbsp;TLS&nbsp;1.2.<br>
+&nbsp;<br>
+:param&nbsp;cafile:&nbsp;pad&nbsp;naar&nbsp;ca.crt<br>
+:return:&nbsp;ssl.SSLContext</span></dd></dl>
+</td></tr></table>
+</body></html>

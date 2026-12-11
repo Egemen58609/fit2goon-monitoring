@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Grafieken - fit2goon monitoring{% endblock %}
+{% block content %}
+<h2>Grafieken <span class="live" id="live-stamp">live</span></h2>
+<p class="muted">De grafieken worden elke 10 seconden opnieuw getekend uit de database. De agents sturen elke 30 seconden een meting.</p>
+<div class="ranges">Periode:
+  {% for label, m in ranges %}
+  <a href="{{ url_for('web.grafieken', minutes=m) }}" class="{{ 'active' if m == minutes }}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<h2>Alle agents</h2>
+<div class="charts">
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_overview', kind='current') }}" alt="Huidige belasting per agent"></div>
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_overview', kind='cpu', minutes=minutes) }}" alt="CPU van alle agents"></div>
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_overview', kind='mem', minutes=minutes) }}" alt="RAM van alle agents"></div>
+</div>
+
+{% for a in agents %}
+<h2>{{ a.hostname }}
+  <span class="{{ 'on' if a.online else 'off' }}">{{ 'online' if a.online else 'offline' }}</span>
+  <span class="muted"><a href="{{ url_for('web.agent_detail', hostname=a.hostname, minutes=minutes) }}">details</a></span></h2>
+<div class="charts">
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_agent', hostname=a.hostname, kind='usage', minutes=minutes) }}" alt="CPU, RAM en disk van {{ a.hostname }}"></div>
+  <div class="chart"><img class="live-chart" src="{{ url_for('web.chart_agent', hostname=a.hostname, kind='network', minutes=minutes) }}" alt="Netwerkverkeer van {{ a.hostname }}"></div>
+</div>
+{% else %}
+<p>Nog geen agents in de database.</p>
+{% endfor %}
+{% endblock %}
